@@ -26,18 +26,25 @@ pre{white-space:pre-wrap;background:#eef1f4;padding:8px;border-radius:6px}
 [hidden]{display:none!important}
 
 /* ---- polish ---- */
-:root{--acc:#4338ca;--bg:#fffbeb;--ink:#161b33;--mute:#5b6282;--line:#e5dec9}
+:root{--acc:#4338ca;--bg:#fffbeb;--ink:#161b33;--mute:#5b6282;--line:#e5dec9;--surf:#ffffff;--code:#e9ebfb;--me:#e8f1ff;--try-bg:#fff7e6;--try-line:#f5b83d;--try-ink:#7a4b00;--ok-bg:#e7f6ee;--bad-bg:#fdecea}
 body{background:linear-gradient(160deg,#fffbeb,#fef9c3 55%,#fef3c7);min-height:100vh}
 main{position:relative;z-index:1}
-header{background:linear-gradient(120deg,#312e81,#4f46e5 60%,#0e9488);color:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 12px 30px #312e8133}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:linear-gradient(120deg,#312e81,#4f46e5 60%,#0e9488);color:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 12px 30px #312e8133}
 header .mute{color:#e0e7ff}
+.theme-btn{margin:0;padding:7px 13px;font-size:.85rem;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff;white-space:nowrap}
+.theme-btn:not(:disabled):hover{background:rgba(255,255,255,.26);box-shadow:0 6px 14px #00000033}
 .card{border-radius:16px;box-shadow:0 6px 24px #1e1b4b12;animation:rise .35s ease both}
+input,select,textarea{background:var(--surf);color:var(--ink)}
 button{border-radius:999px;font-weight:600;transition:transform .15s,box-shadow .15s}
+button.alt{background:var(--surf);color:var(--acc)}
 button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 14px #4338ca33}
-.opt{border-radius:12px}
+.opt{border-radius:12px;background:var(--surf);color:var(--ink)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);opacity:1}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);opacity:1}
+.me{background:var(--me)}
 input:focus,select:focus,textarea:focus{outline:3px solid #a5b4fc;border-color:var(--acc)}
 pre{background:#171a2e;color:#e5e9ff;padding:12px;border-radius:10px;overflow-x:auto}
-code{background:#e9ebfb;border-radius:4px;padding:0 4px}
+code{background:var(--code);border-radius:4px;padding:0 4px}
 #float{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 #float span{position:absolute;bottom:-60px;font:700 26px ui-monospace,monospace;color:var(--acc);opacity:0;animation:drift linear infinite}
 .think{display:flex;align-items:center;gap:6px;color:var(--mute);padding:10px 0}
@@ -52,16 +59,22 @@ code{background:#e9ebfb;border-radius:4px;padding:0 4px}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#float{display:none}}
 #tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-#tabs button{margin:0;padding:8px 14px;font-size:.88rem;border-radius:10px;background:#fff;color:var(--mute);border-color:var(--line)}
+#tabs button{margin:0;padding:8px 14px;font-size:.88rem;border-radius:10px;background:var(--surf);color:var(--mute);border-color:var(--line)}
 #tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 label[for=topic2],#topic2{display:none}
-.try{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-top:14px;padding:12px 18px;border-radius:14px;background:#fff7e6;border:1px solid #f5b83d;color:#7a4b00;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.try{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-top:14px;padding:12px 18px;border-radius:14px;background:var(--try-bg);border:1px solid var(--try-line);color:var(--try-ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
 .try:hover{transform:translateY(-2px);box-shadow:0 8px 18px #f5b83d44}
 .try b{font-size:1.1rem}
 .group{flex-basis:100%;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
 progress{width:100%;accent-color:var(--acc)}
 .day{border-left:4px solid var(--acc);padding:4px 0 0 12px;margin-top:12px}
 .day ul{margin:4px 0;padding-left:18px}
+
+/* ---- dark theme ---- */
+body.dark{--bg:#0f1322;--card:#181e34;--surf:#121729;--ink:#eef2ff;--mute:#9aa4c7;--line:#2a3354;--acc:#6366f1;--ok:#34d399;--mid:#fbbf24;--bad:#f87171;--code:#252d4d;--me:#1e294b;--try-bg:#292111;--try-line:#926417;--try-ink:#fcd34d;--ok-bg:#113226;--bad-bg:#38181c;background:linear-gradient(160deg,#0f1322,#141a2e 55%,#0e2326)}
+body.dark .card{box-shadow:0 8px 26px #00000055}
+body.dark .bar{background:linear-gradient(90deg,#202844 25%,#2d385e 50%,#202844 75%);background-size:200% 100%}
+body.dark #float span{color:#818cf8}
 </style>
 </head>
 <body>
@@ -88,9 +101,13 @@ progress{width:100%;accent-color:var(--acc)}
   <span aria-hidden="true" style="left:95%;animation-duration:22s;animation-delay:-4s">print</span>
 </div>
 <main>
-<header><h1 id="title">Basics of Python for Data Analytics</h1>
-<div class="mute" id="subtitle">A beginner friendly tutorial</div></header>
-<a class="try" href="https://colab.research.google.com/#create=true" target="_blank" rel="noopener"><b>Give it a try !!</b><span>Run your Python code in Google Colab &#8599;</span></a>
+<header>
+  <div>
+    <h1 id="title">Basics of Python for Data Analytics</h1>
+    <div class="mute" id="subtitle">A beginner friendly tutorial</div>
+  </div>
+  <button type="button" id="theme" class="theme-btn" aria-pressed="false">Dark mode</button>
+</header>
 
 <section class="card" id="setup">
   <h2>Set up your session</h2>
@@ -113,6 +130,7 @@ progress{width:100%;accent-color:var(--acc)}
     </nav>
   </section>
   <section class="card" id="view" aria-live="polite"></section>
+  <a class="try" href="https://colab.research.google.com/#create=true" target="_blank" rel="noopener"><b>Give it a try !!</b><span>Run your Python code in Google Colab &#8599;</span></a>
   <p class="mute">AI answers can be wrong. For learners aged 18 and above. Run code yourself to check it. Do not enter confidential data.</p>
 </div>
 </main>
@@ -124,6 +142,17 @@ let lessonAt = {}, lessons = {}, focus = null, plan = null;
 try { plan = JSON.parse(localStorage.getItem('python-tutor-plan')); } catch {}
 let stats = {};   // { topicName: {attempted, correct, partial} }
 try { stats = JSON.parse(localStorage.getItem('python-tutor-stats')) || {}; } catch {}
+
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  $('theme').textContent = dark ? 'Light mode' : 'Dark mode';
+  $('theme').setAttribute('aria-pressed', String(dark));
+  try { localStorage.setItem('python-tutor-theme', dark ? 'dark' : 'light'); } catch {}
+}
+let savedTheme = null;
+try { savedTheme = localStorage.getItem('python-tutor-theme'); } catch {}
+applyTheme(savedTheme === 'dark');
+$('theme').onclick = () => applyTheme(!document.body.classList.contains('dark'));
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = s => s
