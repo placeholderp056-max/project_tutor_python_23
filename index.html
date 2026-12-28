@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Python &amp; Statistics Tutor</title>
+<title>Basics of Python for Data Analytics</title>
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--ink:#172230;--mute:#5d6b7a;--line:#dbe1e8;--acc:#0b6b5d;--ok:#18794e;--mid:#9a6700;--bad:#b42318}
 *{box-sizing:border-box}
@@ -67,8 +67,8 @@ progress{width:100%;accent-color:var(--acc)}
 <body>
 <div id="float"><span aria-hidden="true" style="left:4%;animation-duration:18s;animation-delay:-0s">🐍</span><span aria-hidden="true" style="left:14%;animation-duration:25s;animation-delay:-5s">{ }</span><span aria-hidden="true" style="left:23%;animation-duration:19s;animation-delay:-10s">📊</span><span aria-hidden="true" style="left:32%;animation-duration:26s;animation-delay:-15s">[ ]</span><span aria-hidden="true" style="left:42%;animation-duration:20s;animation-delay:-3s">📈</span><span aria-hidden="true" style="left:52%;animation-duration:27s;animation-delay:-8s">def</span><span aria-hidden="true" style="left:61%;animation-duration:21s;animation-delay:-13s">🧮</span><span aria-hidden="true" style="left:70%;animation-duration:28s;animation-delay:-1s">&lt;/&gt;</span><span aria-hidden="true" style="left:80%;animation-duration:22s;animation-delay:-6s">#</span><span aria-hidden="true" style="left:90%;animation-duration:29s;animation-delay:-11s">🔍</span></div>
 <main>
-<header><h1 id="title">Python &amp; Statistics Tutor</h1>
-<div class="mute" id="subtitle"></div></header>
+<header><h1 id="title">Basics of Python for Data Analytics</h1>
+<div class="mute" id="subtitle">A beginner friendly tutorial</div></header>
 <a class="try" href="https://colab.research.google.com/#create=true" target="_blank" rel="noopener"><b>Give it a try !!</b><span>Run your Python code in Google Colab &#8599;</span></a>
 
 <section class="card" id="setup">
@@ -290,8 +290,8 @@ function go(m) {
 
 fetch('syllabus.json').then(r => r.json()).then(s => {
   syllabus = s;
-  $('title').textContent = document.title = s.title;
-  $('subtitle').textContent = s.subtitle;
+  $('title').textContent = document.title = 'Basics of Python for Data Analytics';
+  $('subtitle').textContent = 'A beginner friendly tutorial';
   const opts = ['Python', 'Statistics'].map(g => `<optgroup label="${g}">` +
     s.topics.filter(t => t.group === g).map(t => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('') + '</optgroup>').join('');
   $('topic').innerHTML = $('topic2').innerHTML = opts;
